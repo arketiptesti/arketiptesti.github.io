@@ -74,7 +74,7 @@ details{margin-top:24px;border-top:1px solid var(--line);padding-top:8px}summary
  <section class="band"><div class="in" style="gap:12px">
   <h2>Nasıl doldurulur?</h2>
   <ul><li>Değerlendirdiğiniz kişiye en çok benzeyen cümleye daha çok, en az benzeyene daha az puan verin. Sıfır da verebilirsiniz.</li><li>Her adımda 10 puanın tamamını dağıtın. Yarım puan için ½ düğmesini kullanın.</li><li>Olması gerekeni değil, bugünkü hâli düşünün. Doğru ya da yanlış yanıt yoktur.</li></ul>
-  <p class="mute">Anketi bitirdiğinizde yanıtlarınız kendiliğinden kaydedilir, ayrıca göndermeniz gerekmez. Sonuçları yalnızca siz ve anketin sahibi görebilir. Başka birini değerlendirdiğinizde adınız kaydedilmez, sonuç listesinde yalnızca bölümünüz ve günün tarihi yazar. Bölümünüzde az kişi varsa kim olduğunuz anlaşılabilir.</p>
+  <p class="mute">Anketi bitirdiğinizde yanıtlarınız kendiliğinden kaydedilir, ayrıca göndermeniz gerekmez. Sonuçları yalnızca siz ve anketin sahibi görebilir. Başka birini değerlendirdiğinizde adınız kaydedilmez, sonuç listesinde yalnızca bölümünüz ve doldurma tarihi ve saati yazar. Bölümünüzde az kişi varsa kim olduğunuz anlaşılabilir.</p>
   <p><a class="own" href="#sonuclar">Anket sahibi girişi</a></p>
  </div></section>
 </main>
@@ -221,7 +221,7 @@ let busy=false;
 async function load(){if(busy||!unlocked)return;busy=true;try{const r=await call({action:'list',pin:PIN});if(r.ok)apply(r);else if(r.err==='pin'){relock();busy=false;if(tab==='sonuclar')go('sonuclar');return}else throw 0}catch{err='Liste yüklenemedi. İnternet bağlantınızı kontrol edip Yenile düğmesine basın.'}busy=false;if(view==='admin'&&!edit)drawAdmin()}
 setInterval(()=>{if(view==='admin'&&!edit&&!document.hidden)load()},30000);
 $('reload').onclick=load;
-const real=n=>String(alias?.[hash(norm(n))]||n),all=()=>recs,day=t=>t?new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+const real=n=>String(alias?.[hash(norm(n))]||n),all=()=>recs,day=t=>{if(!t)return'';const d=new Date(t),o={day:'numeric',month:'long',year:'numeric'};if(d.getHours()||d.getMinutes()){o.hour='2-digit';o.minute='2-digit'}return d.toLocaleString('tr-TR',o)};
 const mean=L=>L.length?ST.map((_,i)=>L.reduce((t,s)=>t+s[i],0)/L.length):null,SN=['en yeni','isim',...ST.map(s=>s.k)];
 function groups(){const m=new Map;for(const r of all()){const n=real(r.who),k=norm(n);if(!m.has(k))m.set(k,{k,n,R:[]});m.get(k).R.push(r)}
  return[...m.values()].map(g=>{g.R.sort((a,b)=>b.self-a.self||(a.self?b.at-a.at:a.by.localeCompare(b.by,'tr')));g.S=mean(g.R.filter(r=>r.self).slice(0,1).map(r=>r.s));g.P=mean(g.R.filter(r=>!r.self).map(r=>r.s));g.np=g.R.filter(r=>!r.self).length;g.at=Math.max(...g.R.map(r=>r.at));g.v=g.S||g.P;return g})}
@@ -234,9 +234,9 @@ function drawAdmin(){const GR=groups(),P=view1(),N=all().length;$('cnt').textCon
  $('ppl').innerHTML=P.length?P.map((g,i)=>{let d='';if(g.S&&g.P){const D=g.S.map((v,j)=>Math.abs(v-g.P[j])),j=D.indexOf(Math.max(...D));d=D[j]<.05?'Kendi görüşü ile başkalarınınki aynı.':`En büyük fark <b>${ST[j].k}</b>: kendisi ${fmt(g.S[j])}, başkaları ${fmt(g.P[j])}`}else d=`Baskın: <b>${tops(g.v)}</b>`;
   return`<div class="pp"><div class="row"><b>${esc(g.n)}</b><button data-e="${i}">Adı düzelt</button></div>${edit===g.k?`<form class="row" data-f="${i}"><input id="en" aria-label="Doğru ad" maxlength="60" value="${esc(g.n)}" style="flex:1 1 160px;width:auto"><button class="dk">Kaydet</button><button type="button" id="ex">Vazgeç</button><p class="mute" style="flex:1 1 100%">Listede başka bir kişiyle aynı adı yazarsanız iki kayıt birleşir.</p></form>`:''}
   <div><span class="mute">Kendisi</span>${g.S?st(g.S):'<p class="mute">Henüz kendini değerlendirmedi.</p>'}</div>${g.P?`<div><span class="mute">Başkaları, ${g.np} değerlendirme${g.np>1?'nin ortalaması':''}</span>${st(g.P)}</div>`:''}<p>${d}</p>
-  <details data-k="${i}"${opened.has(g.k)?' open':''}><summary>Tek tek değerlendirmeler</summary>${g.R.map((r,j)=>`<div class="ln"><span><b>${r.self?'Kendisi':esc(r.by)}</b><br><span class="mute">${tops(r.s)}${r.self?', '+day(r.at):''}</span></span><span class="row"><button data-o="${i}.${j}">Ayrıntı</button><button data-d="${i}.${j}">Sil</button></span></div>`).join('')}</details></div>`}).join(''):`<p class="mute">${N?'Bu isimde kimse yok.':'Kişiler burada görünecek.'}</p>`;
+  <div><span class="mute">Değerlendirmeler</span>${g.R.map((r,j)=>`<div class="ln"><span><b>${r.self?'Kendisi':esc(r.by)}</b><br><span class="mute">${tops(r.s)}${r.at?' · '+day(r.at):''}</span></span><span class="row"><button data-o="${i}.${j}">Ayrıntı</button><button data-d="${i}.${j}">Sil</button></span></div>`).join('')}</div></div>`}).join(''):`<p class="mute">${N?'Bu isimde kimse yok.':'Kişiler burada görünecek.'}</p>`;
  const each=(s,f)=>{for(const b of $('ppl').querySelectorAll(s))f(b)},at=v=>{const[i,j]=v.split('.');return P[i].R[j]};
- each('[data-k]',b=>b.ontoggle=()=>opened[b.open?'add':'delete'](P[b.dataset.k].k));
+ 
  each('[data-o]',b=>b.onclick=()=>{const r=at(b.dataset.o);drawResult({title:real(r.who),by:r.self?'':r.by,a:r.a},false);show('result')});
  each('[data-d]',b=>{const r=at(b.dataset.d);twice(b,'Silinsin mi?',async()=>{b.disabled=true;try{const x=await call({action:'del',pin:PIN,id:r.id});if(!x.ok)throw 0;recs=recs.filter(y=>y.id!==r.id);drawAdmin()}catch{b.textContent='Silinemedi';b.disabled=false}})});
  each('[data-e]',b=>b.onclick=()=>{if(!alias)return;edit=P[b.dataset.e].k;drawAdmin();$('en').focus()});
@@ -244,7 +244,7 @@ function drawAdmin(){const GR=groups(),P=view1(),N=all().length;$('cnt').textCon
  if($('ex'))$('ex').onclick=()=>{edit=null;drawAdmin()}}
 $('q').oninput=()=>{edit=null;drawAdmin()};$('sort').onclick=()=>{sortN=(sortN+1)%SN.length;$('sort').textContent='Sırala: '+SN[sortN];drawAdmin()};
 const cell=n=>n.replace(/^[=+\-@]/,"'$&").replace(/\s+/g,' ');
-$('xls').onclick=()=>copy([['Değerlendirilen','Değerlendiren bölüm','Tarih',...ST.map(s=>s.k),'Baskın tarz'],...view1().flatMap(g=>g.R.map(r=>[cell(g.n),r.self?'Kendisi':cell(r.by),r.self?day(r.at):'',...r.s.map(fmt),tops(r.s)]))].map(r=>r.join('\t')).join('\n'),$('xls'));
+$('xls').onclick=()=>copy([['Değerlendirilen','Değerlendiren bölüm','Tarih',...ST.map(s=>s.k),'Baskın tarz'],...view1().flatMap(g=>g.R.map(r=>[cell(g.n),r.self?'Kendisi':cell(r.by),day(r.at),...r.s.map(fmt),tops(r.s)]))].map(r=>r.join('\t')).join('\n'),$('xls'));
 
 if(location.hash==='#sonuclar')go('sonuclar');else home();
 if(unsaved().length)save();
