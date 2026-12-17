@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarz anketi</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1428);--ink:light-dark(#1d1630,#f4efff);--soft:light-dark(#f3f0f8,#2a2240);--mute:light-dark(#5d5670,#b9b0cf);--line:light-dark(#d9d3e4,#43395e);--sun:#ffd02e;--night:#1d1630}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,7vw,52px);line-height:1.05;font-weight:700;text-wrap:balance}h2{font-size:24px;line-height:1.2}h3{font-size:17px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:860px;margin:auto}
+.sun{background:var(--sun);color:var(--night)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--soft)}
+button.go{background:var(--night);color:#fff}:root .dk{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #2347c5;outline-offset:2px}
+input,textarea{width:100%;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mute{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{background:var(--night);padding:8px max(5vw,16px)}nav div{display:flex;gap:8px;max-width:860px;margin:auto}
+nav button{background:none;color:#fff}nav button[aria-current=page]{background:var(--sun);color:var(--night)}
+#intro .in{display:grid;gap:26px}.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,18px);text-align:center;font-weight:600;font-size:clamp(13px,2.4vw,16px)}
+.five svg{width:100%;display:block;margin-bottom:6px}.five div:nth-child(even){translate:0 14px}
+@media(max-width:430px){.five{grid-template-columns:repeat(6,minmax(0,1fr))}.five div{grid-column:span 2}.five div:nth-child(4){grid-column:2/span 2}.five svg{width:82%;margin-inline:auto}.five div:nth-child(even){translate:none}}
+#intro form{display:grid;gap:10px;max-width:460px}#intro input{background:#fff;color:var(--night);border-color:var(--night)}
+#mebox,#whobox{display:grid;gap:8px}#units{gap:2px;background:var(--night)}#units span{background:#fff}#units input:checked+span{background:var(--night)}#intro [type=radio]{position:absolute;opacity:0;width:1px;height:1px}fieldset{border:0;padding:0;margin:4px 0}legend{font-weight:700;padding:0 0 8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--night);border-radius:12px;overflow:hidden;background:#fff}.seg label{position:relative}.seg span{display:grid;place-items:center;min-height:46px;font-weight:600;cursor:pointer}.seg input:checked+span{background:var(--night);color:#fff}.seg input:focus-visible+span{outline:3px solid #2347c5;outline-offset:-5px}
+.ln{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.ln>button,.ln>.row{flex:none}#mine .ln button{background:var(--bg)}
+#intro ul{margin:0;padding-left:20px;display:grid;gap:8px}
+a.own{color:var(--mute);font-size:14px}
+#tray{position:sticky;top:0;z-index:2;padding:14px max(5vw,16px)}#tray .in{display:grid;gap:8px}
+#tray .row{justify-content:space-between}#coins{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:420px}
+#coins i{aspect-ratio:1;border-radius:50%;border:2px solid var(--night);background:linear-gradient(90deg,var(--night) var(--f),transparent var(--f));transition:background .15s}
+#items{display:grid;gap:12px}.it{background:var(--soft);border-radius:16px;padding:16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.it p{font-size:17px;line-height:1.4}.ct{display:grid;grid-template-columns:44px 48px 44px 44px;gap:6px;align-items:center;text-align:center}
+.ct button{padding:0;font-size:21px;background:var(--bg);border:2px solid var(--line)}.ct .pl{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ct .hf{font-size:17px}.ct .hf[aria-pressed=true]{background:var(--sun);color:var(--night)}
+.ct output{font-size:24px;font-weight:700}
+@media(max-width:620px){.it{grid-template-columns:minmax(0,1fr)}.ct{justify-content:end}}
+#hero{color:#fff}#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,260px);gap:24px;align-items:center}#hero svg{width:100%}
+#hero .big{font-size:clamp(44px,10vw,72px);font-weight:700;line-height:1}
+@media(max-width:480px){#hero .in{grid-template-columns:minmax(0,1fr) 118px;gap:12px}}
+#save{padding-block:16px;background:var(--soft)}
+.bars{display:grid;gap:14px;margin-top:20px}.br{display:grid;grid-template-columns:92px minmax(0,1fr) 46px;gap:10px;align-items:center}
+.br>b:last-child{font-size:20px;text-align:right}.tk{position:relative;height:30px;background:var(--soft);border-radius:6px;overflow:hidden}
+.tk span{position:absolute;inset:0 auto 0 0;border-radius:6px}.tk i{position:absolute;top:0;bottom:0;width:2px;background:var(--bg);opacity:.75}
+.br small{grid-column:2/-1;color:var(--mute);font-size:13px;margin-top:-8px}
+.txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:20px}.txt p{margin-top:6px}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between}summary::after{content:'Göster';color:var(--mute);font-size:14px}details[open] summary::after{content:'Gizle'}
+.an{display:flex;gap:12px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ppl{display:grid;gap:10px;margin-top:16px}.pp{border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.pp .row{justify-content:space-between}.pp .row>b{overflow-wrap:anywhere;font-size:18px}
+.st{display:flex;height:34px;border-radius:8px;overflow:hidden;color:#fff;font-weight:600;font-size:14px}.st span{display:grid;place-items:center;overflow:hidden}
+.pp button{padding:6px 14px}.cnt{font-size:64px;font-weight:700;line-height:1}
+</style>
+</head>
+<body>
+<nav id="nav" hidden aria-label="Bölümler"><div><button id="t-anket">Anket</button><button id="t-sonuclar">Sonuçlar</button></div></nav>
+
+<main id="intro">
+ <section class="band sun"><div class="in">
+  <div><h1>Beş tarzdan hangisi baskın?</h1><p style="margin-top:12px;max-width:56ch">Kendinizi ya da tanıdığınız birini değerlendirin. Her adımda 5 cümle ve dağıtacağınız 10 puan var, toplam 10 adım.</p></div>
+  <div class="five" id="five"></div>
+  <form id="start"><fieldset><legend>Kimi değerlendireceksiniz?</legend><div class="seg"><label><input type="radio" name="w" id="w1" checked><span>Kendimi</span></label><label><input type="radio" name="w" id="w2"><span>Başka birini</span></label></div></fieldset>
+   <div id="mebox"><label for="name"><b>Adınız ve soyadınız</b></label><input id="name" maxlength="60" autocomplete="name" required></div>
+   <div id="whobox" hidden><label for="who"><b>Değerlendireceğiniz kişinin adı ve soyadı</b></label><input id="who" maxlength="60" autocomplete="off"><fieldset><legend>Sizin bölümünüz</legend><div class="seg" id="units"><label><input type="radio" name="u" id="u0" value="Proje ofisi"><span>Proje ofisi</span></label><label><input type="radio" name="u" id="u1" value="Üretim"><span>Üretim</span></label><label><input type="radio" name="u" id="u2" value="Ön imalat"><span>Ön imalat</span></label><label><input type="radio" name="u" id="u3" value="Kalite"><span>Kalite</span></label></div></fieldset><p style="font-size:14px">Adınız istenmez. Listede yalnızca bölümünüz görünür.</p></div>
+   <button class="go" id="begin">Ankete başla</button></form>
+ </div></section>
+ <section class="band" id="mine" hidden style="background:var(--soft)"><div class="in" style="gap:8px"><h2>Değerlendirmeleriniz</h2><div id="minel"></div></div></section>
+ <section class="band"><div class="in" style="gap:12px">
+  <h2>Nasıl doldurulur?</h2>
+  <ul><li>Değerlendirdiğiniz kişiye en çok benzeyen cümleye daha çok, en az benzeyene daha az puan verin. Sıfır da verebilirsiniz.</li><li>Her adımda 10 puanın tamamını dağıtın. Yarım puan için ½ düğmesini kullanın.</li><li>Olması gerekeni değil, bugünkü hâli düşünün. Doğru ya da yanlış yanıt yoktur.</li></ul>
+  <p class="mute">Anketi bitirdiğinizde yanıtlarınız kendiliğinden kaydedilir, ayrıca göndermeniz gerekmez. Sonuçları yalnızca siz ve anketin sahibi görebilir. Başka birini değerlendirdiğinizde adınız kaydedilmez, sonuç listesinde yalnızca bölümünüz ve günün tarihi yazar. Bölümünüzde az kişi varsa kim olduğunuz anlaşılabilir.</p>
+  <p><a class="own" href="#sonuclar">Anket sahibi girişi</a></p>
+ </div></section>
+</main>
+
+<main id="fill" hidden>
+ <div id="tray" class="sun"><div class="in"><span id="subj" style="overflow-wrap:anywhere;font-size:14px"></span><div class="row"><b id="step" tabindex="-1"></b><b id="left" aria-live="polite"></b></div><div id="coins" aria-hidden="true"></div></div></div>
+ <section class="band" style="padding-top:22px"><div class="in"><div id="items"></div>
+ <div class="row" style="justify-content:space-between;margin-top:20px"><div class="row"><button id="back">Geri</button><button id="quit">Sonra devam et</button></div><button class="dk" id="next">İleri</button></div></div></section>
+</main>
+
+<main id="result" hidden></main>
+
+<main id="lock" hidden><section class="band sun" style="min-height:70vh"><div class="in"><h1>Sonuçlar kilitli</h1><form id="pinf" style="display:grid;gap:10px;max-width:320px;margin-top:20px"><label for="pin"><b>Şifre</b></label><input id="pin" type="password" autocomplete="current-password" maxlength="40" style="background:#fff;color:var(--night);border-color:var(--night);font-size:24px"><button class="go">Sonuçları aç</button><p id="pinm" role="alert"></p></form></div></section></main>
+<main id="admin" hidden>
+ <section class="band sun"><div class="in"><div class="cnt" id="cnt">0</div><h1 id="ah" style="font-size:32px">yanıt</h1><p id="amsg" style="margin:8px 0 14px"></p><div class="row"><button class="go" id="reload">Yenile</button><button class="go" id="lockb">Kilitle</button></div></div></section>
+ <section class="band" id="avg" hidden><div class="in"><h2>Grup ortalaması</h2><p class="mute">Kişinin kendi değerlendirmesi, yoksa başkalarının verdiği puanlar esas alınır.</p><div class="bars" id="avgb"></div></div></section>
+ <section class="band" style="padding-top:20px"><div class="in"><h2>Kişiler</h2>
+  <div class="row" style="margin-top:14px"><input id="q" type="search" placeholder="İsim ya da bölüm ara" aria-label="İsim ya da bölüm ara" style="flex:1 1 180px;width:auto"><button id="sort">Sırala: en yeni</button><button id="xls">Tabloyu kopyala</button></div>
+  <div class="row mute" id="leg" style="margin-top:14px"></div><div class="ppl" id="ppl"></div>
+ </div></section>
+</main>
+
+<script>
+{
+// Google Apps Script web uygulamasının adresi (apps-script/Kod.gs)
+const API='https://script.google.com/macros/s/AKfycbz9lwdmTStk7_3_ACPxUIIn4UEZehAQg9dtXfTZuI1tCfS5ooKUHdhtz4cMItZyIaoFPg/exec';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>String(Math.round(n*10)/10).replace('.',',');
+const L=['Fikir üretmeyi, fikri uygulamaya koymaya tercih eder.','Spontan olmaktansa düşünmeye zaman ayırmayı tercih eder.','Fikirleri tartışmaktansa uygulamaya geçmeyi tercih eder.','Duygulara ve sürece fikirlerden daha fazla değer verir.','Yeni fikirlere açık ve esnektir.',
+'Yeni bağlantılar arayan, çeşitli açılardan düşünen biri olarak görülür.','Analitiktir ve ayrıntılara dikkat eder.','Sonuç ve eylem odaklı olarak tanınır.','Dahil edicidir ve başkalarının görüşlerini araştırır.','Çevik ve değişen durumlara uyum sağlayan biri olarak görülür.',
+'İnsanların doğal bir koruyucusu ve destekleyicisidir.','Uz görülü ve öngörülüdür, büyük resmi görür.','İyi organize olur ve sistematiktir.','Doğasında sorumluluğu üstlenmek vardır.','Stresli durumlarda soğukkanlılığını korur.',
+'Özellikle bilgiye ve somut veriye dikkat eder.','Duygusal açıdan dayanıklıdır ve doğal olarak başkalarına güven duyar.','En karmaşık durumda bile net bir şekilde görebilir.','İnançlarının arkasında duran ve söyledikleriyle yaptıkları bir olan bir kişi olarak algılanır.','Sakin ve soğukkanlı olarak bilinir.',
+'Konusunda bilgili ve uzman olarak görülür.','Risk alma konusunda cesaretli ve istekli görülür.','Sıcakkanlı ve arkadaş canlısı olarak görülür.','Kişisel olarak açık, başkalarına karşı içten ve samimidir.','Fikirler ve olanaklar konusunda ilham verici ve tutkuludur.'];
+const R=['Yaratıcı ve fikirleri araştıran biri olarak algılanır.','Objektif ve net düşünen biri olarak algılanır.','İş bitiricidir.','Birincil odağı insan ilişkileri ve etkileşimdir.','Sabırlıdır ve olayların kendiliğinden çözülmesine olanak tanır.',
+'Hızla önceliklendirme yapabilir ve en önemli olanı görebilir.','Akılcı ve mantıklı olarak algılanır.','Kafasına koyduğunu yapar.','Doğal bir iş birlikçi ve ekip oyuncusu olup ilişki ağları kurmakta yeteneklidir.','Kendinin farkındadır, güçlü ve zayıf yönlerini bilir.',
+'İnsanlara olan sadakati ve bağlılığıyla bilinir.','Konulara yaklaşımında gelecek odaklıdır.','İnsanları ve fikirleri değerlendirmede eleştireldir.','Azimli ve sebatkâr olmasıyla bilinir.','Öğrenme ve kişisel gelişim odaklıdır.',
+'İlişkilerinde öğreticidir.','Kişisel değerlere ve onların kişiler üzerindeki etkisine göre hareket eder.','Oldukça sezgisel ve içgörüsü kuvvetli olarak bilinir.','Elindeki işleri ve görevleri sonuna kadar götürmeyi sever.','Farklı durumları rahat karşılayabilir.',
+'Problemleri çözmede ve sorunlara yaklaşımında gerçekçidir.','Rekabetçidir ve mücadeleyi sever.','Başkalarını desteklemeye ve onlara yardımcı olmaya zaman ayırır.','İyimserdir ve durumlardan en iyi faydayı sağlamayı bilir.','Stratejik ve sistematik düşünen biridir.'];
+const Q=[];for(let g=0;g<5;g++)for(const s of[L,R])for(let k=0;k<5;k++)Q.push({n:g*5+k+1,t:s[g*5+k]});
+const ST=[
+{k:'Uzman',c:'#2347c5',n:[2,7,13,16,21],d:'Bilgiye, veriye ve düzene dayanır. Karar vermeden önce anlamak ister.',g:'Analiz, ayrıntı ve nesnel değerlendirme. Konuyu bilen birine ihtiyaç duyulduğunda ilk akla gelendir.',r:'Ayrıntıda kalmak, kararı geciktirmek ya da fazla eleştirel görünmek.',y:'Karar için önceden bir süre ve yeterli bilgi sınırı belirleyin. Eleştiriden önce işe yarayan yanı söyleyin.',w:'Kanıt ve ayrıntıyla gidin, düşünmesi için süre tanıyın.',l:'Önemli kararlarda iki somut veri isteyin ya da analitik birinden görüş alın.'},
+{k:'Besleyici',c:'#c92a67',n:[4,9,11,17,23],d:'İlişkiye, güvene ve desteğe önem verir. İnsanları bir arada tutar.',g:'Dinlemek, dahil etmek ve destek vermek. Yanındaki insanlar kendini güvende hisseder.',r:'Zor konuşmaları ertelemek, kendi ihtiyacını geriye atmak ve hayır diyememek.',y:'Ertelediğiniz bir konuşmayı bu hafta yapın. Yardım teklif etmeden önce gerçekten istendiğini sorun.',w:'Önce ilişkiye zaman ayırın, katkısını fark ettiğinizi söyleyin.',l:'Konuşmaya işten önce kişinin hâlini sorarak başlayın ve çözüm önermeden dinleyin.'},
+{k:'Vizyoner',c:'#00757a',n:[1,6,12,18,25],d:'Büyük resmi, geleceği ve olasılıkları görür. Yeni fikirlerle ilham verir.',g:'Bağlantı kurmak, yön göstermek ve heyecan yaratmak. Başkalarının göremediği olanakları fark eder.',r:'Çok sayıda fikir başlatıp bitirememek ve uygulama ayrıntılarını atlamak.',y:'Her yeni fikir için ilk adımı, sorumluyu ve tarihi yazın. Yenisine başlamadan birini bitirin.',w:'Önce büyük resmi anlatın, sonra ilk somut adımı birlikte belirleyin.',l:'Haftada yarım saat ayırıp yaptığınız işin bir yıl sonra nereye varacağını düşünün.'},
+{k:'Savaşçı',c:'#cc3217',n:[3,8,14,19,22],d:'Harekete geçer, sorumluluk alır ve işi sonuna kadar götürür.',g:'Kararlılık, cesaret ve sonuç almak. İş tıkandığında öne çıkar.',r:'İşi fazla üstlenmek, acele etmek ve başkalarına sert ya da baskın görünmek.',y:'Acil olmayan kararları bir gün bekletin. Toplantıda en son siz konuşun. Her hafta bir işi yöntemine karışmadan devredin.',w:'Kısa ve net konuşun, hedefi ve son tarihi baştan belirtin.',l:'Ertelediğiniz bir işi seçin, küçük bir bitiş tarihi koyun ve tartışmadan başlayın.'},
+{k:'Bilge',c:'#5a3391',n:[5,10,15,20,24],d:'Sakin, esnek ve kendinin farkındadır. Olaylara mesafeyle bakabilir.',g:'Baskı altında soğukkanlılık, uyum ve öğrenmeye açıklık. Gergin ortamı yatıştırır.',r:'Fazla beklemek, tavır almamak ya da ilgisiz görünmek.',y:'Görüşünüzü açıkça söyleyin. Beklemeyi seçtiğinizde nedenini ve ne zamana kadar beklediğinizi paylaşın.',w:'Acele ettirmeyin, görüşünü açıkça sorun.',l:'Gergin bir anda yanıt vermeden önce kısa bir ara verin ve sonra neyi fark ettiğinizi not edin.'}];
+const E=['<path d="M50 34C40 26 28 25 19 28V70c10-3 21-1 31 6z" fill="#fff"/><path d="M50 34c10-8 22-9 31-6V70c-10-3-21-1-31 6z" fill="#cfdcff"/><path d="M26 39c6-1 12 0 17 3M26 49c6-1 12 0 17 3M26 59c6-1 12 0 17 3M74 39c-6-1-12 0-17 3M74 49c-6-1-12 0-17 3M74 59c-6-1-12 0-17 3" stroke="#2347c5" stroke-width="3" fill="none" stroke-linecap="round"/>',
+'<path d="M50 62C22 44 30 22 42 24c5 1 8 6 8 9 0-3 3-8 8-9 12-2 20 20-8 38z" fill="#fff"/><path d="M50 62C78 44 70 22 58 24c-5 1-8 6-8 9z" fill="#ffc9dc"/><path d="M19 58c2 18 15 26 31 26s29-8 31-26c-8-2-13 3-16 8-9 6-21 6-30 0-3-5-8-10-16-8z" fill="#ffd02e"/>',
+'<path d="M50 14v10M27 20l5 9M73 20l-5 9M12 35l8 6M88 35l-8 6" stroke="#ffd02e" stroke-width="5" stroke-linecap="round"/><path d="M12 56Q50 18 88 56 50 92 12 56z" fill="#fff"/><circle cx="50" cy="55" r="16" fill="#00757a"/><path d="M50 39a16 16 0 0 1 0 32z" fill="#004c50"/><circle cx="50" cy="55" r="7" fill="#1d1630"/><circle cx="55" cy="50" r="3.5" fill="#fff"/>',
+'<path d="M50 15l29 10v24c0 19-12 30-29 37-17-7-29-18-29-37V25z" fill="#fff"/><path d="M50 15l29 10v24c0 19-12 30-29 37z" fill="#ffc7ba"/><path d="M50 25l5 8v25h-10V33z" fill="#1d1630"/><path d="M36 57h28v6H36z" fill="#ffd02e"/><path d="M47 63h6v11h-6z" fill="#1d1630"/>',
+'<path d="M25 22l14 8h22l14-8v34c0 17-11 28-25 28S25 73 25 56z" fill="#fff"/><path d="M50 30h11l14-8v34c0 17-11 28-25 28z" fill="#dccbf5"/><circle cx="39" cy="45" r="11" fill="#ffd02e"/><circle cx="61" cy="45" r="11" fill="#ffd02e"/><circle cx="39" cy="45" r="5" fill="#1d1630"/><circle cx="61" cy="45" r="5" fill="#1d1630"/><path d="M45 53h10l-5 9z" fill="#cc3217"/><path d="M40 70q5 4 10 0 5 4 10 0" stroke="#5a3391" stroke-width="3" fill="none"/>'];
+const em=(i,ring)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${ring||ST[i].c}"/>${E[i]}</svg>`;
+$('leg').innerHTML=ST.map(s=>`<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;background:${s.c}"></i>${s.k}</span>`).join('');$('five').innerHTML=ST.map((s,i)=>`<div>${em(i)}${s.k}</div>`).join('');
+
+const BN=['Bu tarzı çok az kullanır','Gerektiğinde bu tarzı kullanabilir','Bu tarzı doğal olarak tercih eder','Bu tarzı aşırı kullanabilir'],band=v=>v<11?0:v<21?1:v<31?2:3;
+const score=a=>ST.map(s=>a.reduce((t,v,i)=>t+(s.n.includes(Q[i].n)?v:0),0)/2);
+const enc=a=>a.map(v=>v.toString(36)).join('');
+const dec=s=>{if(typeof s!=='string'||!/^[0-9a-k]{50}$/.test(s))return null;const a=[...s].map(c=>parseInt(c,36));for(let b=0;b<10;b++)if(a.slice(b*5,b*5+5).reduce((x,y)=>x+y,0)!==20)return null;return a};
+const top=s=>{const m=Math.max(...s);return s.map((v,i)=>v===m?i:-1).filter(i=>i>=0)};
+const norm=n=>String(n).trim().replace(/\s+/g,' ').toLocaleLowerCase('tr'),hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)},keyOf=w=>w?'p'+hash(norm(w)):'self',clean=s=>s.trim().replace(/\s+/g,' ');
+const newId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'');
+const KEY='tarz-anketi-gh',PK='tarz-anketi-sifre',okA=a=>Array.isArray(a)&&a.length===50&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=20);
+let G={me:'',unit:'',items:{},drafts:{}},cur='self',open=null,view='home',tab='anket',PIN='',unlocked=false,recs=[],alias=null,edit=null,opened=new Set,sortN=0,status='',err='',loaded=false;
+try{PIN=sessionStorage.getItem(PK)||'';unlocked=!!PIN}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch{}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)G={me:String(o.me||''),unit:String(o.unit||''),items:o.items||{},drafts:o.drafts||{}}}catch{}
+for(const s of['items','drafts'])for(const k in G[s])if(!okA(G[s][k]?.a))delete G[s][k];
+const call=async o=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'});if(!r.ok)throw 0;return r.json()};
+
+const V=['intro','fill','result','lock','admin'];
+function show(v){view=v;for(const i of V)$(i).hidden=i!==v;$('nav').hidden=tab!=='sonuclar'&&!unlocked;$('t-anket').setAttribute('aria-current',tab==='anket'?'page':'false');$('t-sonuclar').setAttribute('aria-current',tab==='sonuclar'?'page':'false');scrollTo(0,0)}
+const home=()=>{drawHome();show('intro')};
+function go(t){tab=t==='sonuclar'?'sonuclar':'anket';if(tab==='anket')return home();if(!unlocked){$('pin').value='';$('pinm').textContent='';show('lock');$('pin').focus();return}edit=null;drawAdmin();show('admin');load()}
+$('t-anket').onclick=()=>{location.hash='anket';go('anket')};$('t-sonuclar').onclick=()=>{location.hash='sonuclar';go('sonuclar')};
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if((t==='anket'||t==='sonuclar')&&t!==tab)go(t)});
+const pinErr=e=>e==='wait'?'Çok fazla yanlış deneme. 10 dakika sonra yeniden deneyin.':e==='pin'?'Şifre yanlış, yeniden deneyin.':'Bağlantı kurulamadı, yeniden deneyin.';
+$('pinf').onsubmit=async e=>{e.preventDefault();const p=$('pin').value.trim();if(!p)return;const b=$('pinf').querySelector('button');b.disabled=true;$('pinm').textContent='Kontrol ediliyor…';
+ try{const r=await call({action:'list',pin:p});if(r.ok){PIN=p;unlocked=true;try{sessionStorage.setItem(PK,p)}catch{}apply(r);go('sonuclar')}else{$('pinm').textContent=pinErr(r.err);$('pin').select()}}catch{$('pinm').textContent=pinErr()}b.disabled=false};
+const relock=()=>{unlocked=false;PIN='';recs=[];alias=null;loaded=false;try{sessionStorage.removeItem(PK)}catch{}};
+$('lockb').onclick=()=>{relock();go('sonuclar')};
+
+// giriş
+const other=()=>$('w2').checked;
+function mode(){const o=other();$('whobox').hidden=!o;$('mebox').hidden=o;$('who').required=$('u0').required=o;$('name').required=!o;const w=clean($('who').value),d=G.drafts[o?keyOf(w):'self'];$('begin').textContent=d&&(!o||w)?'Kaldığım yerden devam et':o?'Değerlendirmeye başla':G.items.self?'Kendimi yeniden değerlendir':'Ankete başla'}
+$('w1').onchange=$('w2').onchange=$('who').oninput=mode;
+function drawHome(){$('name').value=G.me;for(const x of $('units').querySelectorAll('input'))x.checked=x.value===G.unit;$('who').value='';$(G.items.self&&!G.drafts.self?'w2':'w1').checked=true;mode();
+ const I=Object.entries(G.items).sort((a,b)=>b[1].at-a[1].at),D=Object.entries(G.drafts).filter(([,d])=>d.a.some(v=>v));
+ $('mine').hidden=!I.length&&!D.length;
+ $('minel').innerHTML=D.map(([k,d])=>`<div class="ln"><span><b>${d.who?esc(d.who):'Kendim'}</b><br><span class="mute">Yarım kaldı, adım ${d.b+1} / 10</span></span><button data-c="${esc(k)}">Devam et</button></div>`).join('')+I.map(([k,x])=>`<div class="ln"><span><b>${x.who?esc(x.who):'Kendim'}</b><br><span class="mute">${top(score(x.a)).map(i=>ST[i].k).join(', ')}${x.saved?'':', henüz kaydedilmedi'}</span></span><button data-r="${esc(k)}">Sonucu aç</button></div>`).join('');
+ for(const b of $('minel').querySelectorAll('[data-c]'))b.onclick=()=>fill(b.dataset.c);
+ for(const b of $('minel').querySelectorAll('[data-r]'))b.onclick=()=>result(b.dataset.r)}
+$('start').onsubmit=e=>{e.preventDefault();const o=other(),n=clean($('name').value),w=clean($('who').value),u=$('units').querySelector(':checked')?.value||'';
+ if(o){if(!w)return $('who').focus();if(!u)return $('u0').focus();G.unit=u}else{if(!n)return $('name').focus();G.me=n}
+ const who=o?w:'',k=keyOf(who);G.drafts[k]??={who,a:Array(50).fill(0),b:0};G.drafts[k].unit=o?u:'';keep();fill(k)};
+
+// doldurma
+let S=null;
+function fill(k){cur=k;S=G.drafts[k];S.b=Math.min(9,Math.max(0,S.b|0));drawBlock();show('fill')}
+function drawBlock(){const b=S.b;$('subj').textContent=S.who?`${S.who} için değerlendiriyorsunuz`:'Kendinizi değerlendiriyorsunuz';
+ $('items').innerHTML=Q.slice(b*5,b*5+5).map((q,k)=>`<div class="it" data-i="${b*5+k}"><p id="q${k}">${q.t}</p><div class="ct" role="group" aria-labelledby="q${k}"><button class="mi" aria-label="Azalt">−</button><output></output><button class="pl" aria-label="Artır">+</button><button class="hf" aria-label="Yarım puan">½</button></div></div>`).join('');
+ $('step').textContent=`Adım ${b+1} / 10`;$('next').textContent=b===9?'Sonucu göster':'İleri';sync()}
+const sum=b=>S.a.slice(b*5,b*5+5).reduce((x,y)=>x+y,0),rem=()=>20-sum(S.b);
+function sync(){const r=rem();
+ for(const d of $('items').children){const v=S.a[d.dataset.i];d.querySelector('output').textContent=fmt(v/2);d.querySelector('.mi').disabled=!v;d.querySelector('.pl').disabled=!r;const h=d.querySelector('.hf');h.setAttribute('aria-pressed',v%2===1);h.disabled=!(v%2)&&!r}
+ $('left').textContent=r?`${fmt(r/2)} puan kaldı`:'10 puan dağıtıldı';$('next').disabled=r>0;
+ $('coins').innerHTML=Array.from({length:10},(_,i)=>`<i style="--f:${Math.max(0,Math.min(2,r-i*2))*50}%"></i>`).join('')}
+$('items').onclick=e=>{const t=e.target.closest('button');if(!t)return;const i=t.closest('.it').dataset.i,v=S.a[i],r=rem();
+ if(t.className==='pl')S.a[i]=v+Math.min(2,r);else if(t.className==='mi')S.a[i]=v-Math.min(2,v);else S.a[i]=v%2?v-1:v+Math.min(1,r);keep();sync()};
+const step=b=>{S.b=b;keep();drawBlock();scrollTo(0,0);$('step').focus({preventScroll:true})};
+$('back').onclick=()=>S.b?step(S.b-1):home();$('quit').onclick=home;
+$('next').onclick=()=>{if(rem())return;if(S.b<9)return step(S.b+1);const bad=[...Array(10).keys()].find(b=>sum(b)!==20);if(bad!==undefined)return step(bad);
+ G.items[cur]={id:newId(),who:S.who,unit:S.unit||'',name:S.who?'':G.me,a:S.a,at:Date.now(),saved:false};delete G.drafts[cur];keep();result(cur);save()};
+
+// sonuç
+const bars=s=>{const mx=Math.max(40,...s);return s.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v).map(({v,i})=>`<div class="br"><b>${ST[i].k}</b><div class="tk"><span style="width:${v/mx*100}%;background:${ST[i].c}"></span>${[11,21,31].map(t=>`<i style="left:${t/mx*100}%"></i>`).join('')}</div><b>${fmt(v)}</b><small>${BN[band(v)]}</small></div>`).join('')};
+function result(k){open=k;const x=G.items[k];drawResult({title:x.who||x.name||G.me,by:x.who?x.unit:'',a:x.a,me:!x.who},true);show('result')}
+function drawResult(p,mine){const s=score(p.a),t=top(s),lo=s.indexOf(Math.min(...s)),m=t[0],nm=t.map(i=>ST[i].k).join(' ve '),me=mine&&p.me;
+ $('result').innerHTML=`<div class="band" style="padding-block:10px"><div class="in"><button id="rb">${mine?'Ana sayfa':'Listeye dön'}</button></div></div>
+ <section class="band" id="hero" style="background:${ST[m].c}"><div class="in"><div><p><b>${esc(p.title)}</b>${p.by?`<br>Değerlendiren bölüm: ${esc(p.by)}`:mine?'':'<br>Öz değerlendirme'}</p><h1 style="margin:6px 0 14px">${nm}</h1><div class="big">${fmt(s[m])}</div><p>${t.length>1?'puanla birden çok tarz eşit öne çıkıyor':'puan, 100 üzerinden'}</p><p style="margin-top:12px;max-width:44ch">${ST[m].d}</p></div>${em(m,'#1d1630')}</div></section>
+ ${mine?'<section class="band" id="save"><div class="in"><p id="sm" role="status"></p></div></section>':''}
+ <section class="band"><div class="in"><h2>Puanların dağılımı</h2><p class="mute">Çizgiler 11, 21 ve 31 puanı gösterir.</p><div class="bars">${bars(s)}</div></div></section>
+ <section class="band" style="background:var(--soft)"><div class="in">${t.map(i=>`<h2 style="margin-top:${i===m?0:32}px">${ST[i].k} tarafı${me?'nız':''}</h2><div class="txt"><div><h3>Güçlü yanı${me?'nız':''}</h3><p>${ST[i].g}</p></div><div><h3>Dikkat</h3><p>${s[i]>=31?'Puan 31 ve üzerinde, bu yüzden daha belirgin olabilir: ':''}${ST[i].r}</p></div><div><h3>${me?'Deneyin':'Onunla çalışırken'}</h3><p>${me?ST[i].y:ST[i].w}</p></div></div>`).join('')}</div></section>
+ <section class="band"><div class="in">${t.length===5?'<h2>Beş tarz tam dengede</h2>':`<h2>En az kullan${me?'dığınız':'dığı'} tarz: ${ST[lo].k}</h2><p style="margin-top:8px;max-width:64ch">${ST[lo].d}${me?' Gerektiğinde bu tarza geçmek için: '+ST[lo].l:''}</p>`}<p class="mute" style="margin-top:14px;max-width:64ch">Toplam puan herkeste 100 olduğu için düşük puan bir eksiklik değil, daha az tercih edilen tarz demektir. ${p.by?'Bu sonuç tek bir kişinin gözlemidir':'Bu anket bir öz değerlendirmedir'}, psikolojik test değildir.</p>
+ <details><summary>Verilen puanlar</summary>${Array.from({length:10},(_,b)=>`<h3 style="margin-top:16px">Adım ${b+1}</h3>`+Q.slice(b*5,b*5+5).map((q,k)=>`<div class="an"><span>${q.t}</span><b>${fmt(p.a[b*5+k]/2)}</b></div>`).join('')).join('')}</details>
+ ${mine?'<div class="row" style="margin-top:24px"><button class="dk" id="nx">Başka birini değerlendir</button></div>':''}</div></section>`;
+ $('rb').onclick=()=>mine?home():go('sonuclar');if(!mine)return;
+ $('nx').onclick=()=>{home();$('w2').checked=true;mode();$('who').focus()};paint()}
+function twice(b,q,f){const t=b.textContent;let on=0;b.onclick=()=>{if(on)return f();on=1;b.textContent=q;setTimeout(()=>{on=0;b.textContent=t},4000)}}
+async function copy(t,b){const o=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Kopyalandı'}catch{const x=document.createElement('textarea');x.value=t;x.rows=5;x.readOnly=true;b.parentNode.after(x);x.select();b.textContent='Aşağıdan seçip kopyalayın'}setTimeout(()=>b.textContent=o,2500)}
+function paint(){const e=$('sm'),x=G.items[open];if(e&&x)e.textContent=x.saved?'Kaydedildi. Bu sonucu yalnızca siz ve anketin sahibi görebilir.':status==='no'?'Şu anda kaydedilemedi. Bağlantı gelince kendiliğinden yeniden denenecek, lütfen sayfayı birkaç dakika açık tutun.':'Kaydediliyor…'}
+
+// kayıt
+let saving=false,retry=null;
+const unsaved=()=>Object.entries(G.items).filter(([,x])=>!x.saved);
+async function save(){if(saving||!unsaved().length)return;saving=true;status='';paint();clearTimeout(retry);
+ try{const U=unsaved();for(const[,x]of U)x.id||=newId();keep();
+  const r=await call({action:'save',items:U.map(([,x])=>({id:x.id,self:!x.who,name:x.who?'':(x.name||G.me),who:x.who,unit:x.unit,a:enc(x.a),at:x.at}))});
+  if(!r.ok)throw 0;const ok=new Set(r.saved||[]);for(const[,x]of U)if(ok.has(x.id))x.saved=true;keep();status=unsaved().length?'no':''}catch{status='no'}
+ saving=false;paint();if(view==='intro'&&!$('who').value&&document.activeElement===document.body)drawHome();if(status==='no')retry=setTimeout(save,15000)}
+addEventListener('online',save);
+
+// sahip
+const one=x=>{const a=dec(x?.a);return a&&{id:String(x.id),by:x.self?'':String(x.by||'Bölüm yok'),who:String(x.who||'İsimsiz'),self:!!x.self,a,s:score(a),at:+x.at||0}};
+const apply=r=>{recs=(r.rows||[]).map(one).filter(Boolean);alias={...(r.alias||{})};loaded=true;err=''};
+let busy=false;
+async function load(){if(busy||!unlocked)return;busy=true;try{const r=await call({action:'list',pin:PIN});if(r.ok)apply(r);else if(r.err==='pin'){relock();busy=false;if(tab==='sonuclar')go('sonuclar');return}else throw 0}catch{err='Liste yüklenemedi. İnternet bağlantınızı kontrol edip Yenile düğmesine basın.'}busy=false;if(view==='admin'&&!edit)drawAdmin()}
+setInterval(()=>{if(view==='admin'&&!edit&&!document.hidden)load()},30000);
+$('reload').onclick=load;
+const real=n=>String(alias?.[hash(norm(n))]||n),all=()=>recs,day=t=>t?new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+const mean=L=>L.length?ST.map((_,i)=>L.reduce((t,s)=>t+s[i],0)/L.length):null,SN=['en yeni','isim',...ST.map(s=>s.k)];
+function groups(){const m=new Map;for(const r of all()){const n=real(r.who),k=norm(n);if(!m.has(k))m.set(k,{k,n,R:[]});m.get(k).R.push(r)}
+ return[...m.values()].map(g=>{g.R.sort((a,b)=>b.self-a.self||(a.self?b.at-a.at:a.by.localeCompare(b.by,'tr')));g.S=mean(g.R.filter(r=>r.self).slice(0,1).map(r=>r.s));g.P=mean(g.R.filter(r=>!r.self).map(r=>r.s));g.np=g.R.filter(r=>!r.self).length;g.at=Math.max(...g.R.map(r=>r.at));g.v=g.S||g.P;return g})}
+const st=s=>`<div class="st" role="img" aria-label="${ST.map((x,j)=>x.k+' '+fmt(s[j])).join(', ')}">${ST.map((x,j)=>`<span style="width:${s[j]}%;background:${x.c}">${s[j]>=10?fmt(s[j]):''}</span>`).join('')}</div>`,tops=s=>top(s.map(v=>Math.round(v*10)/10)).map(j=>ST[j].k).join(', ');
+const view1=()=>{const q=norm($('q').value);return groups().filter(g=>norm(g.n).includes(q)||g.R.some(r=>norm(r.by).includes(q))).sort((a,b)=>sortN===0?b.at-a.at:sortN===1?a.n.localeCompare(b.n,'tr'):b.v[sortN-2]-a.v[sortN-2])};
+function drawAdmin(){const GR=groups(),P=view1(),N=all().length;$('cnt').textContent=GR.length;$('ah').textContent=`kişi, ${N} değerlendirme`;
+ $('amsg').textContent=err||(!loaded?'Yükleniyor…':N?'Liste 30 saniyede bir kendiliğinden yenilenir. Yanıtlar Google E-Tablolar\'daki "Tarz anketi yanıtları" tablosunda da durur.':'Henüz yanıt yok. Anketi dolduranların yanıtları buraya kendiliğinden düşer.');
+ $('avg').hidden=!N;$('xls').disabled=!N;
+ if(N){const A=mean(GR.map(g=>g.v)),B=mean(GR.filter(g=>g.P).map(g=>g.P)),mx=Math.max(40,...A);$('avgb').innerHTML=A.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v).map(({v,i})=>`<div class="br"><b>${ST[i].k}</b><div class="tk"><span style="width:${v/mx*100}%;background:${ST[i].c}"></span></div><b>${fmt(v)}</b><small>${GR.filter(g=>top(g.v).includes(i)).length} kişide baskın${B?`, başkalarının gözünden ${fmt(B[i])}`:''}</small></div>`).join('')}
+ $('ppl').innerHTML=P.length?P.map((g,i)=>{let d='';if(g.S&&g.P){const D=g.S.map((v,j)=>Math.abs(v-g.P[j])),j=D.indexOf(Math.max(...D));d=D[j]<.05?'Kendi görüşü ile başkalarınınki aynı.':`En büyük fark <b>${ST[j].k}</b>: kendisi ${fmt(g.S[j])}, başkaları ${fmt(g.P[j])}`}else d=`Baskın: <b>${tops(g.v)}</b>`;
+  return`<div class="pp"><div class="row"><b>${esc(g.n)}</b><button data-e="${i}">Adı düzelt</button></div>${edit===g.k?`<form class="row" data-f="${i}"><input id="en" aria-label="Doğru ad" maxlength="60" value="${esc(g.n)}" style="flex:1 1 160px;width:auto"><button class="dk">Kaydet</button><button type="button" id="ex">Vazgeç</button><p class="mute" style="flex:1 1 100%">Listede başka bir kişiyle aynı adı yazarsanız iki kayıt birleşir.</p></form>`:''}
+  <div><span class="mute">Kendisi</span>${g.S?st(g.S):'<p class="mute">Henüz kendini değerlendirmedi.</p>'}</div>${g.P?`<div><span class="mute">Başkaları, ${g.np} değerlendirme${g.np>1?'nin ortalaması':''}</span>${st(g.P)}</div>`:''}<p>${d}</p>
+  <details data-k="${i}"${opened.has(g.k)?' open':''}><summary>Tek tek değerlendirmeler</summary>${g.R.map((r,j)=>`<div class="ln"><span><b>${r.self?'Kendisi':esc(r.by)}</b><br><span class="mute">${tops(r.s)}${r.self?', '+day(r.at):''}</span></span><span class="row"><button data-o="${i}.${j}">Ayrıntı</button><button data-d="${i}.${j}">Sil</button></span></div>`).join('')}</details></div>`}).join(''):`<p class="mute">${N?'Bu isimde kimse yok.':'Kişiler burada görünecek.'}</p>`;
+ const each=(s,f)=>{for(const b of $('ppl').querySelectorAll(s))f(b)},at=v=>{const[i,j]=v.split('.');return P[i].R[j]};
+ each('[data-k]',b=>b.ontoggle=()=>opened[b.open?'add':'delete'](P[b.dataset.k].k));
+ each('[data-o]',b=>b.onclick=()=>{const r=at(b.dataset.o);drawResult({title:real(r.who),by:r.self?'':r.by,a:r.a},false);show('result')});
+ each('[data-d]',b=>{const r=at(b.dataset.d);twice(b,'Silinsin mi?',async()=>{b.disabled=true;try{const x=await call({action:'del',pin:PIN,id:r.id});if(!x.ok)throw 0;recs=recs.filter(y=>y.id!==r.id);drawAdmin()}catch{b.textContent='Silinemedi';b.disabled=false}})});
+ each('[data-e]',b=>b.onclick=()=>{if(!alias)return;edit=P[b.dataset.e].k;drawAdmin();$('en').focus()});
+ each('[data-f]',b=>b.onsubmit=async e=>{e.preventDefault();const n=clean($('en').value);if(!n)return;const a={...alias};for(const r of P[b.dataset.f].R)a[hash(norm(r.who))]=n;try{const x=await call({action:'alias',pin:PIN,map:a});if(!x.ok)throw 0;alias=a;edit=null;drawAdmin()}catch{b.querySelector('p').textContent='Kaydedilemedi, yeniden deneyin.'}});
+ if($('ex'))$('ex').onclick=()=>{edit=null;drawAdmin()}}
+$('q').oninput=()=>{edit=null;drawAdmin()};$('sort').onclick=()=>{sortN=(sortN+1)%SN.length;$('sort').textContent='Sırala: '+SN[sortN];drawAdmin()};
+const cell=n=>n.replace(/^[=+\-@]/,"'$&").replace(/\s+/g,' ');
+$('xls').onclick=()=>copy([['Değerlendirilen','Değerlendiren bölüm','Tarih',...ST.map(s=>s.k),'Baskın tarz'],...view1().flatMap(g=>g.R.map(r=>[cell(g.n),r.self?'Kendisi':cell(r.by),r.self?day(r.at):'',...r.s.map(fmt),tops(r.s)]))].map(r=>r.join('\t')).join('\n'),$('xls'));
+
+if(location.hash==='#sonuclar')go('sonuclar');else home();
+if(unsaved().length)save();
+}
+</script>
+</body>
+</html>
